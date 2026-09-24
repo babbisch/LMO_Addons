@@ -50,29 +50,29 @@ function add_saison(&$m_tabelle, $path, $l_file)
             $m_tabelle[$l_tabelle[$i][0]][8] = intval($m_tabelle[$l_tabelle[$i][0]][8]) + intval($l_tabelle[$i][8]);
             $m_tabelle[$l_tabelle[$i][0]][9] = intval($m_tabelle[$l_tabelle[$i][0]][9]) + intval($l_tabelle[$i][9]);
             // Mannschaft ist nicht mehr in der Liga
-            if ($m_tabelle[$l_tabelle[$i][0]][12] == 0) {
+            if ($m_tabelle[$l_tabelle[$i][0]][15] == 0) {
                 if ($m_tabelle[$l_tabelle[$i][0]][10] == '') {
                     $m_tabelle[$l_tabelle[$i][0]][10] = $l_tabelle[$i][10];
                 }
             }
-            if (strp_contains($l_tabelle[$i][10], 'M')) {
-                $m_tabelle[$l_tabelle[$i][0]][13]++;
+            if (str_contains($l_tabelle[$i][10], 'M')) {
+                $m_tabelle[$l_tabelle[$i][0]][12]++;
             }
             if (str_contains($l_tabelle[$i][10], 'A')) {
-                $m_tabelle[$l_tabelle[$i][0]][14]++;
+                $m_tabelle[$l_tabelle[$i][0]][13]++;
             }
-            $m_tabelle[$l_tabelle[$i][0]][15]++;
+            $m_tabelle[$l_tabelle[$i][0]][14]++;
         } else {
             $m_tabelle[$l_tabelle[$i][0]] = $l_tabelle[$i];
             $m_tabelle[$l_tabelle[$i][0]][12] = 0;
             $m_tabelle[$l_tabelle[$i][0]][13] = 0;
-            $m_tabelle[$l_tabelle[$i][0]][14] = 0;
-            $m_tabelle[$l_tabelle[$i][0]][15] = 1;
+            $m_tabelle[$l_tabelle[$i][0]][14] = 1;
+            $m_tabelle[$l_tabelle[$i][0]][15] = 0;
             if (str_contains($m_tabelle[$l_tabelle[$i][0]][10], 'M')) {
-                $m_tabelle[$l_tabelle[$i][0]][13]++;
+                $m_tabelle[$l_tabelle[$i][0]][12]++;
             }
             if (str_contains($m_tabelle[$l_tabelle[$i][0]][10], 'A')) {
-                $m_tabelle[$l_tabelle[$i][0]][14]++;
+                $m_tabelle[$l_tabelle[$i][0]][13]++;
             }
         }
     }
