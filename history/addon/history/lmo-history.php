@@ -134,14 +134,14 @@ if (file_exists(PATH_TO_LMO . '/' . $diroutput . $m_liga . '-tab.csv')) {
     while (($data = fgetcsv($handle, 1000, '|')) !== FALSE) {
         $m_tabelle[$data[0]] = $data;
         $m_tabelle[$data[0]][10] = '';
-        // Mannschaft in Liga
-        $m_tabelle[$data[0]][11] = 1;
         // Meisterschaften
         $m_tabelle[$data[0]][12] = 0;
         // Abstiege
         $m_tabelle[$data[0]][13] = 0;
         // Saisons
         $m_tabelle[$data[0]][14] = 1;
+        // Mannschaft in Liga
+        $m_tabelle[$data[0]][15] = 1;
     }
     fclose($handle);
     // Umwandeln der �bergebenen Ligen in ein Array
