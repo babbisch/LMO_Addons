@@ -24,20 +24,20 @@ isset($_POST['createstats']) ? $createstats = true : $createstats = false;
 if ($createstats == false) {
 ?>
 <form action="<?php echo $_SERVER['PHP_SELF'] ?>?action=admin&todo=archive" method="post">
-<div class="container">
+<div id="archive">
     <div class="row p-5">
         <div class="col"><h1><?php echo $text['stats'][200]; ?></h1></div>
     </div>
     <div class="row align-items-center">
         <div class="col-2 offset-3 text-end align-self-center"><?php echo $text['stats'][203]; ?>:</div>
-        <div class="col-2 text-start"><select class="custom-select" style="width: 8rem;" name="archiv"><?php echo $verzarch ?></select></div>
+        <div class="col-2 text-start"><select class="form-control" style="width: 8rem;" name="archiv"><?php echo $verzarch ?></select></div>
         <div class="col-1 text-end align-self-center"><?php echo $text['stats'][208]; ?>:</div>
-        <div class="col-2 text-start"><select class="custom-select" style="width: 8rem;" name="template"><?php echo $templates ?></select></div>
+        <div class="col-2 text-start"><select class="form-control" style="width: 8rem;" name="template"><?php echo $templates ?></select></div>
     </div>
     <div class="row pt-5">
         <div class="col">
             <input type="hidden" name="createstats" value="1">
-            <input type="submit" class="btn btn-primary btn-sm" value="<?php echo $text['stats'][209]; ?>">
+            <input type="submit" class="btn-solid btn-sm theme-primary" value="<?php echo $text['stats'][209]; ?>">
         </div>
     </div>
 </div>
@@ -87,7 +87,7 @@ if ($createstats == false) {
 ?>
 <div class="container">
     <div class="row pt-4 justify-content-center">
-        <div class="col-2 alert alert-success" role="alert">
+        <div class="col-2 alert theme-success" role="alert">
             <?php echo $text['stats'][210] . " <a class='alert-link' href='" . $_SERVER['PHP_SELF'] . "?action=admin&todo=archive'>" . $text['stats'][211] . '</a>'; ?>
         </div>
     </div>

@@ -37,7 +37,7 @@ isset($_POST['createstats']) ? $createstats = true : $createstats = false;
 if ($createstats == false) {
 ?>
 <form action="<?php echo $_SERVER['PHP_SELF'] ?>?action=admin&todo=stats" method="post">
-<div class="container">
+<divid="createstats">
     <div class="row p-3">
         <div class="col"><h1><?php echo $text['stats'][200]; ?></h1></div>
     </div>
@@ -46,17 +46,17 @@ if ($createstats == false) {
     </div>
     <div class="row align-items-center">
         <div class="col-2 offset-2 text-end align-self-center"><?php echo $text['stats'][202]; ?>:</div>
-        <div class="col-3 text-start"><select class="custom-select" style="width: 8rem;" name="liganame"><?php echo $verz ?></select></div>
+        <div class="col-3 text-start"><select class="form-control" style="width: 8rem;" name="liganame"><?php echo $verz ?></select></div>
     </div>
     <div class="row align-items-center">
         <div class="col-2 offset-2 text-end align-self-center"><?php echo $text['stats'][203]; ?>:</div>
-        <div class="col-3 text-start"><select class="custom-select" style="width: 15rem;" name="archiv"><?php echo $verzarch ?></select></div>
+        <div class="col-3 text-start"><select class="form-control" style="width: 15rem;" name="archiv"><?php echo $verzarch ?></select></div>
     </div>
     <div class="row">
         <div class="col-2 offset-2 text-end align-self-center"><?php echo $text['stats'][204]; ?>:</div>
-        <div class="col-3 text-start">
-            <input type="radio" class="form-check-input" name="sortdirection" value="asc"> <?php echo $text['stats'][205]; ?>
-            <input type="radio" class="form-check-input" name="sortdirection" value="desc" checked> <?php echo $text['stats'][206]; ?>
+        <div class="col-3 text-start form-field">
+            <input type="radio" class="radio" name="sortdirection" value="asc"> <?php echo $text['stats'][205]; ?>
+            <input type="radio" class="radio" name="sortdirection" value="desc" checked> <?php echo $text['stats'][206]; ?>
         </div>
     </div>
     <div class="row">
@@ -64,12 +64,12 @@ if ($createstats == false) {
     </div>
     <div class="row align-items-center">
         <div class="col-2 offset-2 text-end align-self-center"><?php echo $text['stats'][208]; ?>:</div>
-        <div class="col-3 text-start"><select class="custom-select" style="width: 8rem;" name="template"><?php echo $templates ?></select></div>
+        <div class="col-3 text-start"><select class="form-control" style="width: 8rem;" name="template"><?php echo $templates ?></select></div>
     </div>
     <div class="row pt-3">
         <div class="col">
             <input type="hidden" name="createstats" value="1">
-            <input type="submit" class="btn btn-primary btn-sm" value="<?php echo $text['stats'][209]; ?>">
+            <input type="submit" class="btn-solid btn-sm theme-primary" value="<?php echo $text['stats'][209]; ?>">
         </div>
     </div>
 </div>
@@ -112,9 +112,9 @@ if ($createstats == false) {
     }
     $createstats = false;
 ?>
-<div class="container">
+<div>
     <div class="row pt-4 justify-content-center">
-        <div class="col-2 alert alert-success" role="alert">
+        <div class="col-2 alert theme-success" role="alert">
             <?php echo $text['stats'][210] . " <a class='alert-link' href='" . $_SERVER['PHP_SELF'] . "?action=admin&todo=stats'>" . $text['stats'][211] . '</a>'; ?>
         </div>
     </div>

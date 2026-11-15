@@ -27,6 +27,4 @@ if (!defined('VERSIONA'))
     define('VERSIONA', 'Copyright (C) 2004 by HT & <a href="http://www.bwlangenberg.de" target="_blank">Horten</a>');
 if (!defined('TEAM_VERGLEICH'))
     define('TEAM_VERGLEICH', ADDON_NAME . ' ' . VERSION . ' Addon für LMO 4');
-if (!defined('VERSlON'))
-    define('VERSlON', 'Copyright (C) 2004 by HT');
 ?>

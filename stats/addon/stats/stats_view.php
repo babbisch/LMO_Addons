@@ -13,9 +13,7 @@ $aspielea = $asiega = $aunentschiedena = $aniederlagea = 0;
 $aptoreh = $amtoreh = $aptorea = $amtorea = 0;
 // $Spielm = $multi_cfgarray['spieltageminus'];
 // $Spielp = $multi_cfgarray['spieltageplus'];
-$Spielm = '';
-$Spielp = '';
-$tordummy = '_';
+$Spielm = $Spielp = $tordummy = '';
 $highwina = 1;
 $highwinagoal = 0;
 $highwinb = 1;
@@ -103,7 +101,7 @@ for ($i = 1; $i <= 1; $i++) {
                 $tabstat .= "<div class='col-1'>$tabTableRow[pPkt]</div>\n";
                 $tabstat .= "</div>\n";
                 $sptest = $akt_liga->aktuellerSpieltag();
-                $aktueller_spieltag = $sptest;
+                $aktueller_spieltag = $sptest->nr;
                 $start = $aktueller_spieltag - intval($Spielm);
                 $ende = $aktueller_spieltag + intval($Spielp) - 1;
                 if ($ende < $akt_liga->spieltageCount()) {
@@ -188,10 +186,10 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
                 $template->setVariable('Gast', $yPartie->gast->name);
                 $template->setVariable('GastMittel', $yPartie->gast->mittel);
                 $template->setVariable('GastKurz', $yPartie->gast->kurz);
-                $template->setVariable('IconHeim', HTML_TeamIcon($yPartie->heim->name, "alt='$a' title='$a' width='24'"));
-                $template->setVariable('IconHeimBig', HTML_TeamIcon($yPartie->heim->name, "alt='$a' title='$a' width='48'"));
-                $template->setVariable('IconGast', HTML_TeamIcon($yPartie->gast->name, "alt='$b' title='$b' width='24'"));
-                $template->setVariable('IconGastBig', HTML_TeamIcon($yPartie->gast->name, "alt='$b' title='$b' width='48'"));
+                $template->setVariable('IconHeim', HTML_smallTeamIcon($yPartie->heim->name, "alt='$a' width='24'"));
+                $template->setVariable('IconHeimBig', HTML_bigTeamIcon($yPartie->heim->name, "alt='$a' width='48'"));
+                $template->setVariable('IconGast', HTML_smallTeamIcon($yPartie->gast->name, "alt='$b' width='24'"));
+                $template->setVariable('IconGastBig', HTML_bigTeamIcon($yPartie->gast->name, "alt='$b' width='48'"));
                 $template->setVariable('Tore', $yPartie->hToreString() . ' : ' . $yPartie->gToreString());
                 $template->setVariable('SpielEnde', $yPartie->spielEndeString($text));
                 $SpBer_link = $yPartie->reportUrl;
@@ -222,10 +220,10 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
                 // Ende H?chste Siege Gastmannschaft Hinspiel
                 $tlink = '&nbsp;';
                 if ($SpBer_link != '')
-                    $tlink = "<a href='" . URL_TO_LMO_SHORT . $SpBer_link . "' target='_blank' title='" . $text['stats'][10] . ' (' . $text['stats'][11] . ")'><i class='bi bi-journal text-success' style='font-size: 1.3rem;'></i></a>";
+                    $tlink = "<a href='" . URL_TO_LMO_SHORT . $SpBer_link . "' target='_blank' title='" . $text['stats'][10] . ' (' . $text['stats'][11] . ")'><i class='bi bi-journal fg-success'></i></a>";
                 $template->setVariable('Spielbericht', $tlink);
                 if (chop($yPartie->notiz) != '') {
-                    $ntext = '<a class="info" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="' . $yPartie->notiz . '"><i class="bi bi-info-square text-info"></i></a>';
+                    $ntext = '<a class="info" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="' . $yPartie->notiz . '"><i class="bi bi-info-square fg-info"></i></a>';
                     $template->setVariable('Notiz', $ntext);
                 }
                 if ($yPartie->hToreString() > $yPartie->gToreString()) {
@@ -247,11 +245,11 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
                     $template->setVariable('Heim', $yPartie->heim->name);
                     $template->setVariable('HeimMittel', $yPartie->heim->mittel);
                     $template->setVariable('HeimKurz', $yPartie->heim->kurz);
-                    $template->setVariable('IconHeim', HTML_TeamIcon($yPartie->heim->name, "alt='$a' title='$a' width='24'"));
+                    $template->setVariable('IconHeim', HTML_smallTeamIcon($yPartie->heim->name, "alt='$a' width='24'"));
                     $template->setVariable('Gast', $yPartie->gast->name);
                     $template->setVariable('GastMittel', $yPartie->gast->mittel);
                     $template->setVariable('GastKurz', $yPartie->gast->kurz);
-                    $template->setVariable('IconGast', HTML_TeamIcon($yPartie->gast->name, "alt='$b' title='$b' width='24'"));
+                    $template->setVariable('IconGast', HTML_smallTeamIcon($yPartie->gast->name, "alt='$b' width='24'"));
                     $template->setVariable('Tore', $yPartie->hToreString() . ' : ' . $yPartie->gToreString());
                     $template->setVariable('SpielEnde', $yPartie->spielEndeString($text));
                     $SpBer_link = $yPartie->reportUrl;
@@ -281,10 +279,10 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
                     }
                     $tlink = '&nbsp;';
                     if ($SpBer_link != '')
-                        $tlink = "<a href='" . URL_TO_LMO_SHORT . $SpBer_link . "' target='_blank' title='" . $text['stats'][10] . ' (' . $text['stats'][11] . ")'><i class='bi bi-journal text-success' style='font-size: 1.3rem;'></i></a>";
+                        $tlink = "<a href='" . URL_TO_LMO_SHORT . $SpBer_link . "' target='_blank' title='" . $text['stats'][10] . ' (' . $text['stats'][11] . ")'><i class='bi bi-journal fg-success'></i></a>";
                     $template->setVariable('Spielbericht', $tlink);
                     if (chop($yPartie->notiz) != '') {
-                        $ntext = '<a class="info" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="' . $yPartie->notiz . '"><i class="bi bi-info-squares text-info"></i></a>';
+                        $ntext = '<a class="info" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="' . $yPartie->notiz . '"><i class="bi bi-info-squares fg-info"></i></a>';
                         $template->setVariable('Notiz', $ntext);
                     }
                     if ($yPartie->hToreString() > $yPartie->gToreString()) {
@@ -385,6 +383,7 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
         $template->setVariable('Text1', $text['stats'][5]);
         $template->setVariable('Text2', $text['stats'][6]);
         $template->setVariable('VERSION', TEAM_VERGLEICH);
+        $template->setVariable('VERSIONa', VERSIONA);
     }
 }
 $time_end = getmicrotime();
