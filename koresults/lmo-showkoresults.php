@@ -33,7 +33,7 @@ if ($file != '') {
     function showTeam($sidel, $sider, $c)
     {
         global $color, $plan, $goalfaktor, $favteam, $addp;
-        global $teama, $teamb, $teams, $goala, $goalb;
+        global $teama, $teamb, $teams, $goala, $goalb, $mspez;
         global $st, $i, $n;
         $return = $heim1 = $heim2 = $gast1 = $gast2 = $color = '';
 
